@@ -16,7 +16,9 @@ The SR app code exposes the Cognit exporter's metrics in port 9100 by default. I
 $ ssh root@2001:67c:22b8:1::7
 Last login: Wed Feb 21 08:37:13 2024 from 2001:67c:22b8::11
 Have a lot of fun...
-localhost:~ #
+localhost:~ # # Be aware that you need the following if you don't have netstat installed
+localhost:~ # zypper install netstat-deprecated
+
 localhost:~/serverless-runtime # netstat -lptun
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
