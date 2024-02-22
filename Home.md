@@ -1,4 +1,4 @@
 # Serverless-runtime-py manuals:
-* What kind of functions can I offload? [Type of functions](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/functions_to_offload)
+* How to check function execution metrics for Prometheus monitoring? [Sr function execution metrics](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/How-to-check-function-execution-metrics-for-Prometheus-monitoring)
 
 
