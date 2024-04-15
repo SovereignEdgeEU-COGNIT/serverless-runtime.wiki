@@ -6,7 +6,7 @@ That solution is valid only if there are no SRs using the image, i.e. the image 
 
 ### Step 1: Check image ID which SR template based on and what needs to be updated.
 
-For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "VM templates" as shown on the picture below (Alpine Linux 3.17 template downloaded from the OpenNebula Marketplace is used in that article as an example):
+For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "VM templates" as shown on the picture below ("sr_prom_metrics_tests" template is used in that article as an example):
 
 Screenshot_20240129_150057_vm_template.png
 
