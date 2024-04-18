@@ -7,8 +7,7 @@ That solution is valid only if there are no SRs using the image, i.e. the image 
 ### Step 1: Check image ID which SR template based on and what needs to be updated.
 
 For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "VM templates" as shown on the picture below (``sr_prom_metrics_tests`` template is used in that article as an example):
-
-Screenshot_20240129_150057_vm_template.png
+![Screenshot_20240415_160129](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/84ecd2f0-48fb-44f5-96fa-92e5098120c6)
 
 Click on required template within the list:
 
@@ -108,6 +107,7 @@ After that you will be redirected to SRs menu automatically.
 
  
 Step 2. Make required changes on SR disk and save them
+
 
 As soon as SR booted one needs to log into it and perform required step on SR OS image (e.g. update installed packages).
 
