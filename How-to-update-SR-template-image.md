@@ -18,25 +18,26 @@ Press "**Template**" tab:
 
 ![Screenshot_20240418_160303](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/359171da-9fb3-4a4a-89b3-6187865fd2a6)
 
-and scroll down to the DISK attribute and noticed IMAGE value (it's "sr_prom_metrics_img" in our example).
+and scroll down to the DISK attribute and noticed IMAGE value (it's "**sr_prom_metrics_img**" in our example).
  
-Step 2. Make image persistent
+### Step 2. Make image persistent
 
-Go to "Storage" -> "Images"
+Go to "**Storage**" -> "**Images**"
 
-Screenshot_20240129_155001_Storage_Images.png
+![Screenshot_20240418_161601](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/fc0a1d5e-7d84-4180-8278-dd9fcc62035f)
 
-and click on the image with corresponding ID (it's 
+and click on the image with corresponding IMAGE name (it's "**sr_prom_metrics_img**" in our example):
 
-"0" in our example):
-
-Screenshot_20240129_161118_Storage_Images_Image_ID.png
+![Screenshot_20240418_162214](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/e02513b1-bff0-4b72-89a6-a1e07f650523)
 
 Scroll down the page and check the image persistence in the "Info" tab:
 
+
 Screenshot_20240129_161719_Storage_Image_persistency_highlighted.png
 
-To make image persistent one needs to click on the blue button with 3 vertical dots and select "Persistent" item in the drop-down menu:
+To make image persistent one needs to click on the 
+
+blue button with 3 vertical dots and select "Persistent" item in the drop-down menu:
 
 Screenshot_20240129_162235_make_image_persistent_highlighted.png
 
