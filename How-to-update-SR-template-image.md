@@ -7,17 +7,18 @@ That solution is valid only if there are no SRs using the image, i.e. the image 
 ### Step 1: Check image ID which SR template based on and what needs to be updated.
 
 For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "VM templates" as shown on the picture below (``sr_prom_metrics_tests`` template is used in that article as an example):
+
 ![Screenshot_20240415_160129](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/84ecd2f0-48fb-44f5-96fa-92e5098120c6)
 
 Click on required template within the list:
 
-Screenshot_20240129_150535_select_vm_template.png
+![Screenshot_20240418_154119](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/610f87e0-fccc-433e-9fd3-9a041182f933)
 
-Press "Template" tab:
+Press "**Template**" tab:
 
-Screenshot_20240129_155916_SR_template_Template_tab._image_ID.png
+![Screenshot_20240418_160303](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/359171da-9fb3-4a4a-89b3-6187865fd2a6)
 
-and scroll down to the DISK attribute and noticed IMAGE_ID value (it's "0" in our example).
+and scroll down to the DISK attribute and noticed IMAGE value (it's "sr_prom_metrics_img" in our example).
  
 Step 2. Make image persistent
 
@@ -25,7 +26,9 @@ Go to "Storage" -> "Images"
 
 Screenshot_20240129_155001_Storage_Images.png
 
-and click on the image with corresponding ID (it's "0" in our example):
+and click on the image with corresponding ID (it's 
+
+"0" in our example):
 
 Screenshot_20240129_161118_Storage_Images_Image_ID.png
 
@@ -81,7 +84,9 @@ Now the SR template is based on updated image and can be used by users.
 Solution 2: Updating SR template image by creating the new SR template and image
 
 That solution applies for scenario when one needs to update the SR template image which is already in use, i.e. the image has status "USED".
-Step 1: Create new SR template and corresponding image from the SR template whose image needs to be updated
+Step 1: Create new SR template and corresponding im
+
+age from the SR template whose image needs to be updated
 
 For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "SR templates" as shown on the picture below (Alpine Linux 3.17 template downloaded from the OpenNebula Marketplace is used in that article as an example):
 
