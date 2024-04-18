@@ -30,22 +30,21 @@ and click on the image with corresponding IMAGE name (it's "**sr_prom_metrics_im
 
 ![Screenshot_20240418_162214](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/e02513b1-bff0-4b72-89a6-a1e07f650523)
 
-Scroll down the page and check the image persistence in the "Info" tab:
+Scroll down the page and check the image persistence in the "**Info**" tab:
+
+![Screenshot_20240418_162706](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/bdc9ce69-6286-4b2e-a27c-a5319eb3b10a)
 
 
-Screenshot_20240129_161719_Storage_Image_persistency_highlighted.png
+To make image persistent one needs to click on the blue button with 3 vertical dots and select "Persistent" item in the drop-down menu:
 
-To make image persistent one needs to click on the 
-
-blue button with 3 vertical dots and select "Persistent" item in the drop-down menu:
-
-Screenshot_20240129_162235_make_image_persistent_highlighted.png
+![Screenshot_20240418_163054](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3393bc02-fc74-46c3-944d-1288acd6c232)
 
 Press "Accept" button on popped up message asking for your confirmation if you want proceed.
  
 Step 3. Instantiate new SR
 
 Now one needs to instantiate new SR from the corresponding SR template as shown on the picture below:
+
 
 Screenshot_20240129_163958_SR_Template_instantiate.png
 
