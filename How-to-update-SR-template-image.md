@@ -35,18 +35,17 @@ Scroll down the page and check the image persistence in the "**Info**" tab:
 ![Screenshot_20240418_162706](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/bdc9ce69-6286-4b2e-a27c-a5319eb3b10a)
 
 
-To make image persistent one needs to click on the blue button with 3 vertical dots and select "Persistent" item in the drop-down menu:
+To make image persistent one needs to click on the blue button with 3 vertical dots and select "**Persistent**" item in the drop-down menu:
 
 ![Screenshot_20240418_163054](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3393bc02-fc74-46c3-944d-1288acd6c232)
 
-Press "Accept" button on popped up message asking for your confirmation if you want proceed.
+Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
  
-Step 3. Instantiate new SR
+### Step 3. Instantiate new SR
 
-Now one needs to instantiate new SR from the corresponding SR template as shown on the picture below:
+Now one needs to instantiate new SR from the corresponding VM template as shown on the picture below:
 
-
-Screenshot_20240129_163958_SR_Template_instantiate.png
+![Screenshot_20240418_163549](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/8ccdf452-01d8-4dd4-a5d5-2a2b95059e94)
 
 Set values for instantiating SR according to your needs and press "Next" button:
 
