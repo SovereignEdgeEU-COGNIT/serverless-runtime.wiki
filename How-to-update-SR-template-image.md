@@ -6,27 +6,28 @@ That solution is valid only if there are no SRs using the image, i.e. the image 
 
 ### Step 1: Check image ID which SR template based on and what needs to be updated.
 
-For that purpose one needs to open FireEdge Sunstone menu and go to "**Templates**" -> "**VM templates**" as shown on the picture below (``sr_prom_metrics_tests`` template is used in that article as an example):
+For that purpose one needs to open FireEdge Sunstone menu and go to "**Templates**" -> "**VM templates**" as shown on the picture below (``test-sr-image-update`` template is used in that article as an example):
 
 ![Screenshot_20240415_160129](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/84ecd2f0-48fb-44f5-96fa-92e5098120c6)
 
 Click on required template within the list:
 
-![Screenshot_20240418_154119](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/610f87e0-fccc-433e-9fd3-9a041182f933)
+![Screenshot_20240419_044749](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/6b468800-5382-4a10-a4bf-dccdddbbcf03)
 
 Press "**Template**" tab:
 
-![Screenshot_20240418_160303](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/359171da-9fb3-4a4a-89b3-6187865fd2a6)
+![Screenshot_20240419_045239](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/a8ff065d-a8ef-41be-a5c1-80699d5e2f2c)
 
-and scroll down to the DISK attribute and noticed IMAGE value (it's "**sr_prom_metrics_img**" in our example).
- 
+and scroll down to the DISK attribute and noticed **IMAGE_ID** value (it's "**58**" in our example).
+
+
 ### Step 2. Make image persistent
 
-Go to "**Storage**" -> "**Images**"
+Go to "**Storage**" -> "**Images**
 
 ![Screenshot_20240418_161601](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/fc0a1d5e-7d84-4180-8278-dd9fcc62035f)
 
-and click on the image with corresponding IMAGE name (it's "**sr_prom_metrics_img**" in our example):
+and click on the image with corresponding IMAGE_ID value (it's "**58**" in our example):
 
 ![Screenshot_20240418_162214](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/e02513b1-bff0-4b72-89a6-a1e07f650523)
 
@@ -40,7 +41,8 @@ To make image persistent one needs to click on the blue button with 3 vertical d
 ![Screenshot_20240418_163054](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3393bc02-fc74-46c3-944d-1288acd6c232)
 
 Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
- 
+
+
 ### Step 3. Instantiate new SR
 
 Now one needs to instantiate new SR from the corresponding VM template as shown on the picture below:
@@ -51,14 +53,14 @@ Set values for instantiating SR according to your needs and press "Next" button:
 
 ![Screenshot_20240419_042931](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/0af7374f-ccc6-4666-b778-3faf29d36b63)
 
-As soon as you are done with SR settings press "Finish" button:
+As soon as you are done with SR settings press "**Finish**" button:
 
-Screenshot_20240129_164847_SR_instantiate_menu_finish_highlighted.png
+![Screenshot_20240419_043305](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/39ac4887-17b3-42dd-9595-4c20ca1baf56)
 
 After that you will be redirected to SRs menu automatically.
 
- 
-Step 4. Make required changes on SR disk and save them
+
+### Step 4. Make required changes on SR disk and save them
 
 As soon as SR booted one needs to log into it and perform required step on SR OS image (e.g. update installed packages).
 
