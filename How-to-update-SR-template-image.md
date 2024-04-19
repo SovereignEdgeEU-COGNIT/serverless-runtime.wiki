@@ -71,14 +71,14 @@ Press "**Accept**" button on popped up message asking for your confirmation if y
 
 Wait till the SR reaches the status "**DONE**" and the image the status "**READY**".
 
- 
-Step 5. Make the image non-persistent
 
-Go to "Storage" -> "Images" menu as during Step 2, select corresponding image just updated and click on "Non persistent" item in the drop-down menu:
+### Step 5. Make the image non-persistent
 
-Screenshot_20240129_171832_make_image_non-persistent_highlighted.png
+Go to "**Storage**" -> "**Images**" menu as during Step 2, select corresponding image just updated and click on "**Non-persistent**" item in the drop-down menu:
 
-Press "Accept" button on popped up message asking for your confirmation if you want proceed.
+![Screenshot_20240419_053601](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/640bf083-83c6-48f1-bc45-4aa077743f2d)
+
+Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
 Now the SR template is based on updated image and can be used by users.
 Solution 2: Updating SR template image by creating the new SR template and image
