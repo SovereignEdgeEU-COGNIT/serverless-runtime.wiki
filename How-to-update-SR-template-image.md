@@ -132,6 +132,6 @@ Go to "**Storage**" -> "**Images**" menu as during Step 2, select corresponding 
 
 Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
-One can go to "Templates" -> "VM Templates" menu and check if the new SR template was created.
+One can go to "**Templates**" -> "**VM Templates**" menu and check if the new SR template was created.
 
 Now users should use new SR template with updated OS image.
