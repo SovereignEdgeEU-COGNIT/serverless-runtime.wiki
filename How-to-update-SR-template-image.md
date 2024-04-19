@@ -50,7 +50,7 @@ Now one needs to instantiate new SR from the corresponding VM template as shown 
 
 Set values for instantiating SR according to your needs and press "**Next**" button:
 
-![Screenshot_20240419_051413](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/45d30f79-e8fe-46c3-9c1a-21f4c7d99d7e)
+![Screenshot_20240419_062334](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/a1ec2e55-bff9-42ec-9ccf-647cc80c1226)
 
 As soon as you are done with SR settings press "**Finish**" button:
 
@@ -105,7 +105,8 @@ Set values for instantiating SR according to your needs, switch on "**Instantiat
 
 ![Screenshot_20240419_055511](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/99e9f063-e77e-442a-8dca-0d3285ba01e4)
 
-As soon as you are done with SR settings press "Finish" button:
+As soon as you are done with SR settings press "**Finish**" button:
+
 ![Screenshot_20240419_060006](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/b81394c9-e5ff-4350-a5cf-9a0e2090e296)
 
 After that you will be redirected to SRs menu automatically.
