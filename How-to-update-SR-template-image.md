@@ -27,18 +27,17 @@ Go to "**Storage**" -> "**Images**
 
 ![Screenshot_20240418_161601](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/fc0a1d5e-7d84-4180-8278-dd9fcc62035f)
 
-and click on the image with corresponding IMAGE_ID value (it's "**58**" in our example):
+and click on the image with corresponding ID value (it's "**58**" in our example):
 
-![Screenshot_20240418_162214](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/e02513b1-bff0-4b72-89a6-a1e07f650523)
+![Screenshot_20240419_050347](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/b51911a0-1974-4e82-a18b-bf4921244924)
 
 Scroll down the page and check the image persistence in the "**Info**" tab:
 
-![Screenshot_20240418_162706](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/bdc9ce69-6286-4b2e-a27c-a5319eb3b10a)
-
+![Screenshot_20240419_050607](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/54bf133f-9de8-4863-97f2-777f009dfb92)
 
 To make image persistent one needs to click on the blue button with 3 vertical dots and select "**Persistent**" item in the drop-down menu:
 
-![Screenshot_20240418_163054](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3393bc02-fc74-46c3-944d-1288acd6c232)
+![Screenshot_20240419_050816](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/c23a5dea-a223-4772-8d6d-b0c43e1bd850)
 
 Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
@@ -47,15 +46,15 @@ Press "**Accept**" button on popped up message asking for your confirmation if y
 
 Now one needs to instantiate new SR from the corresponding VM template as shown on the picture below:
 
-![Screenshot_20240418_163549](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/8ccdf452-01d8-4dd4-a5d5-2a2b95059e94)
+![Screenshot_20240419_051159](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3b4b2325-22be-44df-aaf9-e355d1ba6327)
 
-Set values for instantiating SR according to your needs and press "Next" button:
+Set values for instantiating SR according to your needs and press "**Next**" button:
 
-![Screenshot_20240419_042931](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/0af7374f-ccc6-4666-b778-3faf29d36b63)
+![Screenshot_20240419_051413](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/45d30f79-e8fe-46c3-9c1a-21f4c7d99d7e)
 
 As soon as you are done with SR settings press "**Finish**" button:
 
-![Screenshot_20240419_043305](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/39ac4887-17b3-42dd-9595-4c20ca1baf56)
+![Screenshot_20240419_051754](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/bc46fc83-dcf0-4df6-9e45-4f1d49057340)
 
 After that you will be redirected to SRs menu automatically.
 
@@ -65,6 +64,7 @@ After that you will be redirected to SRs menu automatically.
 As soon as SR booted one needs to log into it and perform required step on SR OS image (e.g. update installed packages).
 
 To save changes made on persistent SR disk it's enough to shutdown the SR gracefully:
+
 
 Screenshot_20240129_170219_SR_terminate_highlighted.png
 
