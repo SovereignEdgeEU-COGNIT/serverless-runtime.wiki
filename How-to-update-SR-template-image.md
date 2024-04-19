@@ -65,12 +65,11 @@ As soon as SR booted one needs to log into it and perform required step on SR OS
 
 To save changes made on persistent SR disk it's enough to shutdown the SR gracefully:
 
+![Screenshot_20240419_052433](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/4b5688cd-6ab2-45f9-9110-d1fc075ec41c)
 
-Screenshot_20240129_170219_SR_terminate_highlighted.png
+Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
-Press "Accept" button on popped up message asking for your confirmation if you want proceed.
-
-Wait till the SR reaches the status "DONE" and the image the status "READY".
+Wait till the SR reaches the status "**DONE**" and the image the status "**READY**".
 
  
 Step 5. Make the image non-persistent
