@@ -65,7 +65,7 @@ As soon as SR booted one needs to log into it and perform required step on SR OS
 
 To save changes made on persistent SR disk it's enough to shutdown the SR gracefully:
 
-![Screenshot_20240419_052433](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/4b5688cd-6ab2-45f9-9110-d1fc075ec41c)
+![Screenshot_20240419_061321](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/b05522c8-91da-4b55-93e7-013363e09fab)
 
 Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
@@ -81,58 +81,57 @@ Go to "**Storage**" -> "**Images**" menu as during Step 2, select corresponding 
 Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
 Now the SR template is based on updated image and can be used by users.
-Solution 2: Updating SR template image by creating the new SR template and image
 
-That solution applies for scenario when one needs to update the SR template image which is already in use, i.e. the image has status "USED".
-Step 1: Create new SR template and corresponding im
 
-age from the SR template whose image needs to be updated
+## Solution 2: Updating SR template image by creating the new SR template and image
 
-For that purpose one needs to open FireEdge Sunstone menu and go to "Templates" -> "SR templates" as shown on the picture below (Alpine Linux 3.17 template downloaded from the OpenNebula Marketplace is used in that article as an example):
+That solution applies for scenario when one needs to update the SR template image which is already in use, i.e. the image has status "**USED**".
 
-Screenshot_20240129_150057_vm_template.png
+### Step 1: Create new SR template and corresponding image from the SR template whose image needs to be updated
+
+For that purpose one needs to open FireEdge Sunstone menu and go to "**Templates**" -> "**SR templates**" as shown on the picture below (``test-sr-image-update`` template is used in that article as an example):
+
+![Screenshot_20240415_160129](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/84ecd2f0-48fb-44f5-96fa-92e5098120c6)
 
 Click on required template within the list:
 
-Screenshot_20240129_150535_select_vm_template.png
+![Screenshot_20240419_044749](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/6b468800-5382-4a10-a4bf-dccdddbbcf03)
 
 Instantiate new SR from the corresponding SR template as shown on the picture below:
 
-Screenshot_20240129_163958_SR_Template_instantiate.png
+![Screenshot_20240419_051159](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/3b4b2325-22be-44df-aaf9-e355d1ba6327)
 
-Set values for instantiating SR according to your needs, switch on "Instantiate as persistent" option and press "Next" button:
+Set values for instantiating SR according to your needs, switch on "**Instantiate as persistent**" option and press "**Next**" button:
 
-Screenshot_20240129_164335_SR_instantiate_menu_instantiate-as-persistent_highlighted.png
+![Screenshot_20240419_055511](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/99e9f063-e77e-442a-8dca-0d3285ba01e4)
 
 As soon as you are done with SR settings press "Finish" button:
-
-Screenshot_20240129_164847_SR_instantiate_menu_finish_highlighted.png
+![Screenshot_20240419_060006](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/b81394c9-e5ff-4350-a5cf-9a0e2090e296)
 
 After that you will be redirected to SRs menu automatically.
 
- 
-Step 2. Make required changes on SR disk and save them
 
+### Step 2. Make required changes on SR disk and save them
 
 As soon as SR booted one needs to log into it and perform required step on SR OS image (e.g. update installed packages).
 
 To save changes made on persistent SR disk it's enough to shutdown the SR gracefully:
 
-Screenshot_20240129_170219_SR_terminate_highlighted.png
+![Screenshot_20240419_061321](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/b05522c8-91da-4b55-93e7-013363e09fab)
 
-Press "Accept" button on popped up message asking for your confirmation if you want proceed.
+Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
-Wait till the SR reaches the status "DONE" and the image the status "READY".
+Wait till the SR reaches the status "**DONE**" and the image the status "**READY**".
 
  
-Step 3. Make the image non-persistent
+### Step 3. Make the image non-persistent
 
-Go to "Storage" -> "Images" menu as during Step 2, select corresponding image just updated and click on "Non persistent" item in the drop-down menu:
+Go to "**Storage**" -> "**Images**" menu as during Step 2, select corresponding image just updated and click on "**Non persistent**" item in the drop-down menu:
 
-Screenshot_20240129_171832_make_image_non-persistent_highlighted.png
+![Screenshot_20240419_053601](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/148052264/640bf083-83c6-48f1-bc45-4aa077743f2d)
 
-Press "Accept" button on popped up message asking for your confirmation if you want proceed.
+Press "**Accept**" button on popped up message asking for your confirmation if you want proceed.
 
-One can go to "Templates" -> "SR Templates" menu and check if the new SR template was created.
+One can go to "Templates" -> "VM Templates" menu and check if the new SR template was created.
 
 Now users should use new SR template with updated OS image.
