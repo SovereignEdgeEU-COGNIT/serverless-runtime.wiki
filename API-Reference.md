@@ -1,80 +1,61 @@
-# API Reference: Main Application (`app.py`)
+# API Reference
 
-The main application (`app.py`) serves as the entry point for the Serverless Runtime. It initializes the FastAPI web server and exposes the endpoints required to receive and execute offloaded functions.
+This document provides a detailed reference for the Serverless Runtime API, including its endpoints, core modules, and data models.
 
 ---
 
-## **Endpoint: `/`**
+# Main Application (`app.py`)
 
-A simple health check endpoint to verify that the Serverless Runtime is up and running.
+The `app.py` file contains the core REST API for the Serverless Runtime. It uses FastAPI to expose endpoints that handle health checks and synchronous function execution.
 
--   **Method**: `GET`
--   **Path**: `/`
+## Endpoints
 
-### Response
+### `GET /`
 
--   **Status Code**: `200 OK`
--   **Body**: A plain string confirming the service is active.
+Returns a simple "Hello World" message to indicate that the service is running and responsive. This endpoint is typically used for health checks.
 
-**Example Response:**
+**Request:**
+-   **Method:** `GET`
+-   **Path:** `/`
+-   **Body:** None
+
+**Response (200 OK):**
 ```json
-"Serverless Runtime is running"
+{
+  "message": "Hello World"
+}
 ```
 
 ---
 
-## **Endpoint: `/v1/faas/execute-sync`**
+### `POST /v1/faas/execute-sync`
 
-This is the primary endpoint for executing a function synchronously. It receives a serialized function, executes it, and returns the result directly in the HTTP response.
+Receives and executes a serialized Python function synchronously. The function is executed in an isolated environment, and the result is returned directly in the HTTP response.
 
--   **Method**: `POST`
--   **Path**: `/v1/faas/execute-sync`
-
-### Request Body
-
-The request body must be a JSON object conforming to the `ExecRequest` model.
-
-| Field   | Type   | Description                                                                                             | Required |
-|---------|--------|---------------------------------------------------------------------------------------------------------|----------|
-| `lang`  | string | The programming language of the function. Currently, only `"PY"` (Python) is supported.                   | Yes      |
-| `fc`    | string | The Base64-encoded, cloudpickled representation of the Python function to be executed.                  | Yes      |
-| `params`| list   | A list of parameters to pass to the function. Each parameter must also be a Base64-encoded string.       | Yes      |
+**Request:**
+-   **Method:** `POST`
+-   **Path:** `/v1/faas/execute-sync`
+-   **Body:** `ExecRequest`
 
 **Example Request Body:**
 ```json
 {
   "lang": "PY",
-  "fc": "gAWV/AEAAAAAAACMF2Nsb3VkcGlja2xlLmNsb3VkcGlja2xllIwOX21ha2VfZnVuY3Rpb26Uk5QoaACMDV9idWlsdGluX3R5cGWUk5SMCENvZGVUeXBllIWUUpQoSwBLAEsASwFLAksDQwZkAWQAfABqAVMApE5LBIaUjANhZGSGjAhDAAEBCQGUKSl0lFKUfZROTk50lFKUjBxjbG91ZHBpY2tsZS5jbG91ZHBpY2tsZV9mYXN0lIwSX2Z1bmN0aW9uX3NldHN0YXRllJOUaAV9lH2UKIwIX19uYW1lX1+UA4wMX19xdWFsbmFtZV9flAO MD19fYW5ub3RhdGlvbnNfX5R9lIwPX19kZWZhdWx0c19flE6MDpfX2t3ZGVmYXVsdHNfX5ROjApfX21vZHVsZV9flIwIX19tYWluX1+UjAdfX2RvY19flE6MC19fY2xvc3VyZV9flE6jB19fZ2xvYmFsc19flH2UdYaUhZSMAC4=",
-  "params": [
-    "gAWVCAAAAAAAAACMCWludF9mbG9hdJSMATGUhpQu",
-    "gAWVCAAAAAAAAACMCWludF9mbG9hdJSMATGUhpQu"
-  ]
+  "fc": "gAWV/AEAAAAAAACMF2Nsb3VkcGlja2xlLmNsb3VkcGlja2xllIwOX21ha2VfZnVuY3Rpb26Uk5QoaACMDV9idWlsdGluX3R5cGWUk5SMCENvZGVUeXBllIWUUpQoSwBLAEsASwFLAktDQw5kAWQAbAB9AHwAagFTAJROSwCGlIwGcGFuZGFzlIwLX192ZXJzaW9uX1+UhpRoCoWUjEwvaG9tZS9hYnJvc2EvcmVwb3MvZ2l0aHViLWRldmljZS1ydW50aW1lLXB5L2V4YW1wbGVzL21pbmltYWxfb2ZmbG9hZF9zeW5jLnB5lIwLcGFuZGFzX2Z1bmOUSx1DBAgBBgGUKSl0lFKUfZROTk50lFKUjBxjbG91ZHBpY2tsZS5jbG91ZHBpY2tsZV9mYXN0lIwSX2Z1bmN0aW9uX3NldHN0YXRllJOUaBV9lH2UKIwIX19uYW1lX1+UaA+MDF9fcXVhbG5hbWVfX5RoD4wPX19hbm5vdGF0aW9uc19flH2UjA5fX2t3ZGVmYXVsdHNfX5ROjAxfX2RlZmF1bHRzX1+UTowKX19tb2R1bGVfX5SMCF9fbWFpbl9flIwHX19kb2NfX5ROjAtfX2Nsb3N1cmVfX5ROjBdfY2xvdWRwaWNrbGVfc3VibW9kdWxlc5RdlIwLX19nbG9iYWxzX1+UfZR1hpSGUjAu",
+  "fc_hash": "69eb74d492613f0002d615e4e6a9f29579a7f882766cc8b8d8c139f0c3e76094",
+  "params": ["gASVBAAAAAAAAACMCGJhc2U2NCOOLg=="]
 }
 ```
 
-### Response
-
-The response is a JSON object conforming to the `ExecResponse` model.
-
--   **Success (Status Code `200 OK`)**: The function executed successfully.
-    | Field      | Type   | Description                                          |
-    |------------|--------|------------------------------------------------------|
-    | `ret_code` | int    | The return code. `0` indicates success.              |
-    | `res`      | string | The Base64-encoded, cloudpickled result of the function. |
-    | `err`      | string | `null` or an empty string.                           |
-
--   **Failure (Status Code `500 Internal Server Error`)**: An error occurred during function execution.
-    | Field      | Type   | Description                                          |
-    |------------|--------|------------------------------------------------------|
-    | `ret_code` | int    | The return code. `-1` indicates an error.            |
-    | `res`      | string | `null` or an empty string.                           |
-    | `err`      | string | A description of the error that occurred.            |
+**Response:**
+-   **Success (200 OK):** `ExecResponse` containing the execution result.
+-   **Error (500 Internal Server Error):** `ExecResponse` containing an error message.
 
 **Example Success Response:**
 ```json
 {
   "ret_code": 0,
-  "res": "gAWVCgAAAAAAAACMCWludF9mbG9hdJSMATGUhpQu",
+  "res": "gASVBQAAAABOYS4=",
   "err": null
 }
 ```
@@ -84,6 +65,118 @@ The response is a JSON object conforming to the `ExecResponse` model.
 {
   "ret_code": -1,
   "res": null,
-  "err": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+  "err": "Traceback (most recent call last):\n  File \"/app/modules/_faas_manager.py\", line 49, in execute_function\n    result = func(*deserialized_params)\nTypeError: unsupported operand type(s) for +: 'int' and 'str'"
 }
 ```
+
+---
+
+# Core Modules
+
+Core modules provide the main logic for function execution, management, and service integration.
+
+## `FaasManager` Class
+
+Handles the entire lifecycle of a function execution request. It deserializes the function and its parameters, executes it, and serializes the result.
+
+### Methods
+
+#### `execute_function(request: ExecRequest) -> ExecResponse`
+Orchestrates the synchronous execution of a function.
+
+-   **Parameters:**
+    -   `request` (*ExecRequest*): The incoming execution request.
+-   **Returns:** *ExecResponse* – An object containing the result or error.
+
+---
+
+## `FunctionManager` Class
+
+Manages the low-level details of function and parameter serialization/deserialization using `cloudpickle` and `base64`.
+
+### Methods
+
+#### `deserialize_function(fc: str) -> Callable`
+Deserializes a base64-encoded and cloudpickled function string into a callable Python function.
+
+-   **Parameters:**
+    -   `fc` (*str*): The encoded function string.
+-   **Returns:** *Callable* – The deserialized Python function.
+
+#### `deserialize_params(params: List[str]) -> list`
+Deserializes a list of base64-encoded and cloudpickled parameter strings into a list of Python objects.
+
+-   **Parameters:**
+    -   `params` (*List[str]*): The list of encoded parameter strings.
+-   **Returns:** *list* – A list of deserialized Python objects.
+
+#### `serialize_result(result: Any) -> str`
+Serializes a Python object into a base64-encoded and cloudpickled string.
+
+-   **Parameters:**
+    -   `result` (*Any*): The Python object to serialize.
+-   **Returns:** *str* – The encoded result string.
+
+---
+
+## `MinioClient` Class
+
+A client for interacting with a MinIO object storage service. This client can be imported and used directly within an offloaded function.
+
+*(For a detailed guide on methods and usage, see the [Interacting with MinIO Tutorial](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Tutorials#interacting-with-minio-from-an-offloaded-function)).*
+
+### Constructor
+
+```python
+MinioClient(endpoint_url: str, access_key: str, secret_key: str)
+```
+
+-   **Parameters:**
+    -   `endpoint_url` (*str*): The URL of the MinIO service (e.g., `"http://192.168.1.100:9000"`).
+    -   `access_key` (*str*): The MinIO access key (username).
+    -   `secret_key` (*str*): The MinIO secret key (password).
+
+---
+
+## `CognitLogger` Class
+
+A wrapper around the standard Python logger, configured to produce structured logs. It can be imported and used within an offloaded function to log messages, which will appear in the Serverless Runtime's output.
+
+*(For a detailed guide, see the [Logging from an Offloaded Function Tutorial](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Tutorials#logging-from-an-offloaded-function)).*
+
+### Example Usage
+```python
+# Inside an offloaded function
+from modules._logger import CognitLogger
+
+cognit_logger = CognitLogger()
+cognit_logger.info("This is an informational message from my function.")
+cognit_logger.error("An error occurred during processing.")
+```
+
+---
+
+# Data Models
+
+These Pydantic models define the structure of the data exchanged with the API.
+
+## `ExecRequest`
+
+Represents the payload for a function execution request.
+
+| Field   | Type        | Description                                                  |
+|---------|-------------|--------------------------------------------------------------|
+| `lang`    | str         | The programming language of the function (e.g., `"PY"`).     |
+| `fc`      | str         | The base64-encoded, cloudpickled function string.            |
+| `fc_hash` | str         | A SHA-256 hash of the function code.                         |
+| `params`  | List[str]   | A list of base64-encoded, cloudpickled parameter strings.    |
+
+## `ExecResponse`
+
+Represents the response payload after a function has been executed.
+
+| Field      | Type         | Description                                                      |
+|------------|--------------|------------------------------------------------------------------|
+| `ret_code` | int          | The return code: `0` for success, `-1` for error.                |
+| `res`      | str \| None  | The base64-encoded, cloudpickled result if execution succeeded.  |
+| `err`      | str \| None  | A string containing the error message or traceback if it failed. |
