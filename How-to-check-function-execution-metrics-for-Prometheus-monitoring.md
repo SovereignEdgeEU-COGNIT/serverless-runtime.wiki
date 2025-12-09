@@ -1,4 +1,3 @@
-# Prometheus Monitoring: Checking Function Execution Metrics
 
 This guide explains how to verify and query the Serverless Runtime metrics exported for Prometheus.
 
