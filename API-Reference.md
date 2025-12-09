@@ -20,7 +20,7 @@ The FastAPI application is defined in `app/main.py` and configures logging, Prom
 
 ### CLI Arguments
 - `--host` (default `127.0.0.1`): API host address.
-- `--flavour` (required): RabbitMQ queue name.
+- `--flavour` (required): RabbitMQ queue name. Must match an existing FLAVOUR within the COGNIT framework.
 - `--broker` (required): RabbitMQ broker address.
 - `--port` (default `8000`): API server port.
 
