@@ -29,3 +29,5 @@ It exposes a REST API to handle function execution requests, allowing developers
 - Component Interaction
 
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Tutorials)
+- How to check function execution metrics
+- How to update a SR template image
