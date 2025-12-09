@@ -2,7 +2,7 @@
 
 The Serverless Runtime is a Python-based service designed to execute offloaded functions within the COGNIT ecosystem. When a device uses the `device-runtime` to offload a task, the Serverless Runtime is the component responsible for receiving, executing, and returning the result of that task.
 
-It is deployed on a scheduled node (e.g., an edge server or cloud instance) and exposes a REST API to handle function execution requests. This design allows developers to seamlessly move computation from resource-constrained devices to more powerful nodes without rewriting their functions.
+It exposes a REST API to handle function execution requests, allowing developers to offload computation from resource-constrained devices.
 
 ## High-Level Functionality
 
