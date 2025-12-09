@@ -59,7 +59,7 @@ Once the environment is set up, you can start the application. The runtime is a 
 3.  **Start the Server**
     Use `uvicorn` to run the application. The server will listen for incoming requests on all network interfaces (`0.0.0.0`) on port `8000`.
     ```bash
-    uvicorn main:app --host 0.0.0.0 --port 8000
+    uvicorn main:app --host 0.0.0.0 --port 8000 --broker "$COGNIT_BROKER" --flavour "$COGNIT_FLAVOUR"
     ```
 
 4.  **Verify the Service**
