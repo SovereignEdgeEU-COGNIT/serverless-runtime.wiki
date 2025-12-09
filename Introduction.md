@@ -29,8 +29,3 @@ It exposes a REST API to handle function execution requests, allowing developers
 - Component Interaction
 
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Tutorials)
-- Interacting with MinIO
-- Logging from an Offloaded Function
-
-# [FAQs (Frequently Asked Questions)](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/FAQs-(Frequently-Asked-Questions))
-- Common questions and troubleshooting tips.
