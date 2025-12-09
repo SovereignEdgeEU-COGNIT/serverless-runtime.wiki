@@ -20,7 +20,7 @@ It exposes a REST API to handle function execution requests, allowing developers
 
 # [API Reference](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/API-Reference)
 - Main Application (`app.py`)
-- Core Modules (`FaasManager`, `FunctionManager`, `MinioClient`, `CognitLogger`)
+- Core Modules
 - Data Models
 
 # [Architecture Overview](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Architecture-Overview)
