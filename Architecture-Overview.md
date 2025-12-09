@@ -13,21 +13,7 @@ This document provides a high-level overview of the Serverless Runtime architect
 - FaaS requests handled via FastAPI (`/v1/faas/execute-sync`).
 - Metrics collection and exposure through a Prometheus HTTP endpoint.
 
-## Request flow & component interaction
-
-1. Client sends a FaaS request to FastAPI.
-2. `faas_router` (in `app/api/v1/faas.py`) validates and routes the request using FaaS Models (`app/models/faas.py`, `app/models/daas.py`).
-3. `FaaS Parser` (`app/modules/_faas_parser.py`) serializes the function, arguments, and execution context; it also deserializes results returned by the runtime.
-4. `Executor` (`app/modules/_executor.py`) selects the appropriate execution path:
-   - `PyExec` (`app/modules/_pyexec.py`) for Python functions (inherits and extends `Executor`).
-   - C execution path for compiled C code (handled within `Executor`).
-5. Optional data staging happens through the `Minio client` (`app/modules/_minio_client.py`) for inputs/outputs stored on the MinIO server.
-6. For offloaded or queued execution, the `RabbitMQ client` (`app/modules/_rabbitmq_client.py`) publishes/consumes messages to/from the Edge Cluster broker.
-7. Throughout the process, the `Logger` (`app/modules/_logger.py`) records structured logs with level-based verbosity.
-8. Metrics are observed/updated (histograms, gauges, counters) and exported by `prometheus_client` integration in `app/main.py` and `app/api/v1/faas.py`.
-9. The response is constructed and returned to the client.
-
-## 3.2.2 Architecture & components
+## Architecture & components
 
 The Serverless Runtime provides a public FastAPI REST Server that listens to FaaS requests, making use of the functionalities given by the private API components and abstracting them from the user for convenience. Multiple components are involved in the execution of the task offloading function:
 
