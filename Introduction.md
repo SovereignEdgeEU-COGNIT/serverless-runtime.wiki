@@ -18,10 +18,6 @@ It exposes a REST API to handle function execution requests, allowing developers
 - Environment Setup
 - Running the Serverless Runtime
 
-# [Configuration](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/Configuration)
-- Environment Variables
-- Logging Configuration
-
 # [API Reference](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/wiki/API-Reference)
 - Main Application (`app.py`)
 - Core Modules (`FaasManager`, `FunctionManager`, `MinioClient`, `CognitLogger`)
