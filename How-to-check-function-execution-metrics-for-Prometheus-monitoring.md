@@ -1,36 +1,95 @@
-## Cognit exporter
-The Serverless runtime app code exposes certain metrics about the  function execution times and other relevant information about it, such as function hash, vm_id (which is related to Flavour where the function offloading is being done), input parameters size and so on.
+# Prometheus Monitoring: Checking Function Execution Metrics
 
-### How to access these metrics from a particular SR?
-In the Testbed, there is a Flavour that is named 'sr_prom_metrics_img', one needs to create a Serverless Runtime with this Flavour [it's the case on 22/02/2024], eventually it will be propagated to the use cases Flavours too.
-In addition to creating the SR node, one needs to offload a function in order to see some metrics being exposed, otherwise one would see a blank page:
-- Blank page: <br>
-![cognit_sr_prom_metrics_blank](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/5037825/aa45aa6e-5705-4924-81fa-bf45dfa36058)
+This guide explains how to verify and query the Serverless Runtime metrics exported for Prometheus.
 
-- Page with metrics being exposed: <br>
-![cognit_sr_prom_metrics](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/assets/5037825/a8da54df-652e-442a-b22a-69778df393f2)
+## Metrics Endpoint
 
-### Useful information about Cognit exporter
-The SR app code exposes the Cognit exporter's metrics in port 9100 by default. If you have access to the SR node that has been created, you should check the following:
-```
-$ ssh root@2001:67c:22b8:1::7
-Last login: Wed Feb 21 08:37:13 2024 from 2001:67c:22b8::11
-Have a lot of fun...
-localhost:~ # # Be aware that you need the following if you don't have netstat installed
-localhost:~ # zypper install netstat-deprecated
+- The metrics HTTP server is started from `app/main.py` using `prometheus_client.start_http_server`.
+- Default port: `9100`.
+- Bind address depends on local IP version:
+  - IPv4: `0.0.0.0`
+  - IPv6: `::`
 
-localhost:~/serverless-runtime # netstat -lptun
-Active Internet connections (only servers)
-Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
-tcp        0      0 0.0.0.0:44397           0.0.0.0:*               LISTEN      1666/python3        
-tcp        0      0 0.0.0.0:8787            0.0.0.0:*               LISTEN      1666/python3        
-tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      1570/sshd: /usr/sbi 
-tcp6       0      0 :::9100                 :::*                    LISTEN      1666/python3        
-tcp6       0      0 :::44397                :::*                    LISTEN      1666/python3        
-tcp6       0      0 :::8787                 :::*                    LISTEN      1666/python3        
-tcp6       0      0 :::22                   :::*                    LISTEN      1570/sshd: /usr/sbi 
-tcp6       0      0 :::8000                 :::*                    LISTEN      1666/python3        
-udp        0      0 127.0.0.1:323           0.0.0.0:*                           1572/chronyd        
-udp6       0      0 ::1:323                 :::*                                1572/chronyd
-```
-* Note the 9100 port listening for IPv6 addresses as shown in the 4th row of the output.
+## Metric Names
+
+Metrics are registered in `app/main.py` by importing objects from `app/api/v1/faas.py`:
+- `execution_time_histogram`: Histogram of execution times.
+- `input_size_histogram`: Histogram of input payload sizes.
+- `function_duration_seconds`: Duration metric (histogram/counter) used for mean calculation.
+- `vm_current_function`: Gauge indicating the currently executing function name/label.
+- `vm_function_start_timestamp_seconds`: Gauge metric holding start timestamp of the current function execution.
+- `vm_is_executing`: Gauge/boolean-style metric indicating if a VM (runtime) is currently executing a function.
+
+These are all registered to a `CollectorRegistry` and served on the metrics endpoint.
+
+## Verify Metrics Are Exposed
+
+1. Start the SR:
+   ```bash
+   ./app/entrypoint.sh
+   ```
+   The process initializes and exposes metrics on port `9100`.
+
+2. Check endpoint readiness from the host:
+   ```bash
+   curl -s http://localhost:9100/metrics | head -n 40
+   ```
+   If successful, you will see metric headers and samples.
+
+3. If `curl` fails, `app/main.py` runs a health check that logs whether port `9100` is open and if the Prometheus handler responded.
+
+## Useful `curl` Filters
+
+- List only runtime-specific metrics:
+  ```bash
+  curl -s http://localhost:9100/metrics | grep -E "execution_time_histogram|input_size_histogram|function_duration_seconds|vm_current_function|vm_function_start_timestamp_seconds|vm_is_executing"
+  ```
+
+- Inspect histogram buckets for execution time:
+  ```bash
+  curl -s http://localhost:9100/metrics | grep "execution_time_histogram"
+  ```
+
+## Example PromQL Queries
+
+- Average function duration over 5 minutes:
+  ```
+  rate(function_duration_seconds_sum[5m]) / rate(function_duration_seconds_count[5m])
+  ```
+
+- 95th percentile execution time (if `_bucket` series are present for histograms):
+  ```
+  histogram_quantile(0.95, sum by (le) (rate(execution_time_histogram_bucket[5m])))
+  ```
+
+- Current executing function label/value:
+  ```
+  vm_current_function
+  ```
+
+- Is the runtime executing now (0/1):
+  ```
+  vm_is_executing
+  ```
+
+- Time since function started (derived):
+  ```
+  time() - vm_function_start_timestamp_seconds
+  ```
+
+- Input size distribution (percentiles):
+  ```
+  histogram_quantile(0.90, sum by (le) (rate(input_size_histogram_bucket[5m])))
+  ```
+
+## Troubleshooting
+
+- Port check: `app/main.py` attempts to connect to `localhost:9100` and logs warnings if the port is closed or the handler does not respond.
+- IPv4/IPv6 binding: The server binds to `0.0.0.0` or `::` based on the resolved local IP; ensure your environment can reach `localhost:9100`.
+- Logger integration: Uvicorn logs are routed through `CognitLogger` (`app/modules/_logger.py`), check logs for metric initialization messages.
+
+## Related Files
+
+- Metrics init and server: `app/main.py`
+- Metrics definitions/export: `app/api/v1/faas.py`
+- Logger: `app/modules/_logger.py`
