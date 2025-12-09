@@ -50,38 +50,6 @@ These are all registered to a `CollectorRegistry` and served on the metrics endp
   curl -s http://localhost:9100/metrics | grep "execution_time_histogram"
   ```
 
-## Example PromQL Queries
-
-- Average function duration over 5 minutes:
-  ```
-  rate(function_duration_seconds_sum[5m]) / rate(function_duration_seconds_count[5m])
-  ```
-
-- 95th percentile execution time (if `_bucket` series are present for histograms):
-  ```
-  histogram_quantile(0.95, sum by (le) (rate(execution_time_histogram_bucket[5m])))
-  ```
-
-- Current executing function label/value:
-  ```
-  vm_current_function
-  ```
-
-- Is the runtime executing now (0/1):
-  ```
-  vm_is_executing
-  ```
-
-- Time since function started (derived):
-  ```
-  time() - vm_function_start_timestamp_seconds
-  ```
-
-- Input size distribution (percentiles):
-  ```
-  histogram_quantile(0.90, sum by (le) (rate(input_size_histogram_bucket[5m])))
-  ```
-
 ## Troubleshooting
 
 - Port check: `app/main.py` attempts to connect to `localhost:9100` and logs warnings if the port is closed or the handler does not respond.
