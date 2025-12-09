@@ -44,9 +44,9 @@ These are all registered to a `CollectorRegistry` and served on the metrics endp
   curl -s http://localhost:9100/metrics | grep -E "execution_time_histogram|input_size_histogram|function_duration_seconds|vm_current_function|vm_function_start_timestamp_seconds|vm_is_executing"
   ```
 
-- Inspect histogram buckets for execution time:
+- Inspect histogram buckets:
   ```bash
-  curl -s http://localhost:9100/metrics | grep "execution_time_histogram"
+  curl -s http://localhost:9100/metrics | grep "histogram"
   ```
 
 ## Troubleshooting
